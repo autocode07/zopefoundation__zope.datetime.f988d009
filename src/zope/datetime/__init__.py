@@ -485,7 +485,7 @@ def safelocaltime(t):
                         'of this Python implementation.' % t)
 
 
-class DateTimeParser(object):
+class DateTimeParser():
 
     def parse(self, arg, local=True):
         """
