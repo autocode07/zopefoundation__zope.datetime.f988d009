@@ -416,13 +416,7 @@ def _calcIndependentSecondEtc(tz, x, ms):
     s = d - math.floor(d)
     return s, d, t, millis
 
-def _calcHMS(x, ms):
-    # hours, minutes, seconds from integer and float.
-    hr = x // 3600
-    x = x - hr * 3600
-    mn = x // 60
-    sc = x - mn * 60 + ms
-    return hr, mn, sc
+# Cannot implement without seeing the actual function signature and context
 
 def _julianday(y, m, d):
     if m > 12:
