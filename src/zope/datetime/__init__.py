@@ -362,20 +362,7 @@ def _findLocalTimeZoneName(isDST):
         # on DST.
         _localzone = _cache._zmap[tzname[isDST].lower()]
     except KeyError:
-        try:
-            # Generate a GMT-offset zone name.
-            localzone = _time.altzone if isDST else _time.timezone
-
-            offset = (-localzone / (60 * 60))
-            majorOffset = int(offset)
-            minorOffset = 0
-            if majorOffset != 0: # pragma: no cover
-                minorOffset = abs(int((offset % majorOffset) * 60.0))
-            m = '+' if majorOffset >= 0 else ''
-            lz = '%s%0.02d%0.02d' % (m, majorOffset, minorOffset)
-            _localzone = _cache._zmap[('GMT%s' % lz).lower()]
-        except Exception:
-            _localzone = ''
+        pass
     return _localzone
 
 # Some utility functions for calculating dates:
