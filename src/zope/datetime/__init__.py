@@ -901,13 +901,6 @@ class DateTimeParser(object):
     def _validTime(self, h, m, s):
         return h >= 0 and h <= 23 and m >= 0 and m <= 59 and s >= 0 and s < 60
 
-    def _parse_iso8601(self, s):
-        try:
-            return self.__parse_iso8601(s)
-        except IndexError:
-            raise DateError(
-                'Not an ISO 8601 compliant date string: "%s"' %  s)
-
 
     def __parse_iso8601(self, s):
         """Parse an ISO 8601 compliant date.
