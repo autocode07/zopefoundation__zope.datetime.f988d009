@@ -157,29 +157,6 @@ class _timezone(object):
                 return i
         return 0
 
-    def index(self, t=None):
-        t = t if t is not None else _time.time()
-        if self.timect == 0:
-            idx = (0, 0, 0)
-        elif t < self.ttrans[0]:
-            i = self.default_index()
-            idx = (i, ord(self.tindex[0]), i)
-        elif t >= self.ttrans[-1]:
-            if self.timect > 1:
-                idx = (ord(self.tindex[-1]), ord(self.tindex[-1]),
-                       ord(self.tindex[-2]))
-            else:
-                idx = (ord(self.tindex[-1]), ord(self.tindex[-1]),
-                       self.default_index())
-        else:
-            for i in range(self.timect-1):
-                if t < self.ttrans[i+1]:
-                    idx = (ord(self.tindex[i]),
-                           ord(self.tindex[i+1]),
-                           self.default_index() if i == 0 else ord(self.tindex[i-1]))
-                    break
-        return idx
-
     def info(self, t=None):
         idx = self.index(t)[0]
         zs = self.az[self.tinfo[idx][2]:]
