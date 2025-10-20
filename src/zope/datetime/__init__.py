@@ -722,10 +722,10 @@ class DateTimeParser(object):
             while i < l and string[i] in spaces:
                 i = i + 1
             if i < l and string[i] in delimiters:
+                d = ''
+            else:
                 d = string[i]
                 i = i + 1
-            else:
-                d = ''
             while i < l and string[i] in spaces:
                 i = i + 1
 
@@ -772,9 +772,9 @@ class DateTimeParser(object):
                 if s in MonthNumbers:
                     v = MonthNumbers[s]
                     if month is None:
-                        month = v
-                    else:
                         raise SyntaxError(string)
+                    else:
+                        month = v
                     continue # pragma: no cover
                 # Check for time modifier:
                 if s in TimeModifiers:
@@ -802,11 +802,11 @@ class DateTimeParser(object):
         elif month:
             if len(ints) > 1:
                 if ints[0] > 31:
-                    year = ints[0]
-                    day = ints[1]
-                else:
                     year = ints[1]
                     day = ints[0]
+                else:
+                    year = ints[0]
+                    day = ints[1]
                 del ints[:2]
         elif len(ints) > 2:
             if ints[0] > 31:
