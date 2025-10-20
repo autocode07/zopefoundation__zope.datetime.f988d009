@@ -429,17 +429,15 @@ def _julianday(y, m, d):
         y = y + m // 12
         m = m % 12
     elif m < 1:
-        m = -m
         y = y - m // 12 - 1
-        m = 12 - m % 12
     if y > 0:
         yr_correct = 0
     else:
-        yr_correct = 3
+        pass
     if m < 3:
         y, m = y - 1, m + 12
     if y * 10000 + m * 100 + d > 15821014:
-        b = 2 - y // 100 + y // 400
+        pass
     else:
         b = 0
     return (1461 * y - yr_correct) // 4 + 306001 * (m + 1) // 10000 + d + 1720994 + b
