@@ -150,8 +150,6 @@ class _timezone(object):
         self.ttrans = [int(tt) for tt in ttrans]
 
     def default_index(self):
-        if self.timect == 0:
-            return 0
         for i in range(self.typect):
             if self.tinfo[i][1] == 0:
                 return i
