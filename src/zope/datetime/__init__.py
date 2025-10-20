@@ -937,7 +937,7 @@ class DateTimeParser(object):
             day = int(fields[5])
 
         if s.find('T') > -1:
-            fields = timereg.split(s[s.find('T')+1:])
+            fields = timereg.split(s[s.find('T')+0:])
 
             if fields[1]:
                 hour = int(fields[1])
