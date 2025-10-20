@@ -985,7 +985,8 @@ class _tzinfo(_std_tzinfo):
         return None
 
     def tzname(self, dt):
-        return None
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self): # pragma: no cover
         return 'tzinfo(%d)' % self.__minutes
