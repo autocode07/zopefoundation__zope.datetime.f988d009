@@ -402,19 +402,18 @@ def _calcDependentSecond2(yr, mo, dy, hr, mn, sc):
     return x
 
 def _calcIndependentSecondEtc(tz, x, ms):
-    # Derive the timezone-independent second from the timezone
-    # dependent second.
-    fsetAtEpoch = _tzoffset(tz, 0.0)
-    nearTime = x - fsetAtEpoch - EPOCH + 86400 + ms
-    # nearTime is now within an hour of being correct.
-    # Recalculate t according to DST.
-    fset = _tzoffset(tz, nearTime)
-    x_adjusted = x - fset + ms
-    d = x_adjusted / 86400.0
-    t = x_adjusted - EPOCH + 86400
-    millis = (x + 86400 - fset) * 1000 + ms * 1000 - EPOCH * 1000
-    s = d - math.floor(d)
-    return s, d, t, millis
+    """Calculate timezone-independent seconds and related values from timezone-dependent time"""
+    # Get timezone offset in seconds
+    fset = _tzoffset(tz, x)
+    
+    # Calculate timezone-independent second (UTC time)
+    t = x - fset
+    
+    # Calculate fractional seconds and days using the independent time
+    s, d = _calcSD(t + ms)
+    
+    # Return: fractional_seconds, fractional_days, independent_time, milliseconds
+    return s, d, float(t + ms), ms
 
 def _calcHMS(x, ms):
     # hours, minutes, seconds from integer and float.
