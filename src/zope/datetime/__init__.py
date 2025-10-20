@@ -593,12 +593,11 @@ class DateTimeParser(object):
 
         .. seealso:: :meth:`parse` for the description of allowed input values.
         """
-
         yr, mo, dy, hr, mn, sc, tz = self.parse(arg)
-
+    
         ms = sc - math.floor(sc)
         x = _calcDependentSecond2(yr, mo, dy, hr, mn, sc)
-
+    
         if tz:
             try:
                 tz = self._tzinfo._zmap[tz.lower()]
@@ -607,7 +606,7 @@ class DateTimeParser(object):
                     raise DateTimeError('Unknown time zone in date: %s' % arg)
         else:
             tz = self._calcTimezoneName(x, ms)
-
+    
         _s, _d, t, _millisecs = _calcIndependentSecondEtc(tz, x, ms)
         return t
 
