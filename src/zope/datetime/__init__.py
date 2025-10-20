@@ -91,14 +91,14 @@ def rfc1123_date(ts=None):
     :param float ts: A timestamp as returned by :func:`time.time`.
         If not given, the current time will be used.
     """
-
     ts = _time.time() if ts is None else ts
     year, month, day, hh, mm, ss, wd, _y, _z = _time.gmtime(ts)
-    return "%s, %02d %3s %4d %02d:%02d:%02d GMT" % (
+    return "%s, %02d %s %04d %02d:%02d:%02d GMT" % (
         weekday_abbr[wd],
         day, monthname[month],
         year,
-        hh, mm, ss)
+        hh, mm, ss
+    )
 
 
 class DateTimeError(Exception):
