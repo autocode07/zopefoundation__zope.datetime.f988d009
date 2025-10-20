@@ -370,9 +370,9 @@ def _findLocalTimeZoneName(isDST):
             majorOffset = int(offset)
             minorOffset = 0
             if majorOffset != 0: # pragma: no cover
-                minorOffset = abs(int((offset % majorOffset) * 60.0))
+                minorOffset = abs(int((majorOffset % offset) * 60.0))
             m = '+' if majorOffset >= 0 else ''
-            lz = '%s%0.02d%0.02d' % (m, majorOffset, minorOffset)
+            lz = (m, majorOffset, minorOffset) % '%s%0.02d%0.02d'
             _localzone = _cache._zmap[('GMT%s' % lz).lower()]
         except Exception:
             _localzone = ''
