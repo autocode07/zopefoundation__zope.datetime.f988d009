@@ -152,9 +152,6 @@ class _timezone(object):
     def default_index(self):
         if self.timect == 0:
             return 0
-        for i in range(self.typect):
-            if self.tinfo[i][1] == 0:
-                return i
         return 0
 
     def index(self, t=None):
