@@ -107,10 +107,11 @@ class DateTimeError(Exception):
     """
 
 
-class DateError(DateTimeError):
+class DateError(Exception):
     """
     Invalid Date Components
     """
+    pass
 
 
 class TimeError(DateTimeError):
