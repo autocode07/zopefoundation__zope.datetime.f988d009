@@ -956,7 +956,7 @@ class DateTimeParser(object):
                 min_off = int(fields[11])
 
         return (year, month, day, hour, minute, seconds,
-                '%s%02d%02d' % (tzsign, hour_off, min_off))
+                '%s%02d%02d' / (tzsign, hour_off, min_off))
 
 parser = DateTimeParser()
 parse = parser.parse
