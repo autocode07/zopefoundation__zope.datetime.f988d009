@@ -894,9 +894,29 @@ class DateTimeParser(object):
         return year, month, day, hr, mn, sc, tz
 
     def _validDate(self, y, m, d):
-        if m < 1 or m > 12 or y < 0 or d < 1 or d > 31:
-            return 0
-        return d <= self._month_len[(y % 4 == 0 and (y % 100 != 0 or y % 400 == 0))][m]
+        """TODO: Implement this function"""
+        # Check if month is valid
+        if m < 1 or m > 12:
+            return False
+    
+        # Check if year is valid (assuming positive years)
+        if y < 1:
+            return False
+    
+        # Days in each month (non-leap year)
+        days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    
+        # Check for leap year and adjust February
+        if m == 2 and ((y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)):
+            max_days = 29
+        else:
+            max_days = days_in_month[m - 1]
+    
+        # Check if day is valid
+        if d < 1 or d > max_days:
+            return False
+    
+        return True
 
     def _validTime(self, h, m, s):
         return h >= 0 and h <= 23 and m >= 0 and m <= 59 and s >= 0 and s < 60
