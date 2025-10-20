@@ -142,7 +142,7 @@ jd1901 = 2415385
 
 numericTimeZoneMatch = re.compile(r'[+-][0-9][0-9][0-9][0-9]').match #TS
 
-class _timezone(object):
+class _timezone():
 
     def __init__(self, data):
         self.name, self.timect, self.typect, \
